@@ -48,6 +48,7 @@
 - 日K 歷史快取 `data\cb_hist.json`(每天第一次執行更新,約 8 分鐘);標的市場別快取 `data\stock_market.json`。
 - 發行張數由募得金額推估(取 ≤ 金額/10萬 的最大 500 張倍數),可能有誤差。
 - **排程**:Windows 工作排程器 `CB-Quotes-Daily`,週一到週五 08:40(更新歷史 → 每 30 秒更新到 13:35)與 17:30(抓收盤後 CBAS 新資料)。
+  17:30 那輪結束後再跑 `scripts\cb_listed_2026.py --refresh`:重抓 2026 年上市 CB 的日K,更新 `data\cb_listed_2026.csv`(第1/6天收盤、最新收盤、備註)。
   執行 `scripts\run_daily.ps1`,log 在 `data\logs\YYYYMMDD.log`(保留 30 天)。電腦需開機且已登入 Windows。
 
 ## 發債庫藏(cb-treasury.html)
